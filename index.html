@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>A Little Surprise for Yashika 🎀</title>
+<meta name="theme-color" content="#fff4e6">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --warm:#fff4e6;--peach:#ffb347;--orange:#ff8c42;
+  --brown:#6b3a2a;--pink:#ffb3ba;--rose:#ff6b8a;
+  --mint:#b8e8d0;--lav:#d4b8e8;--paper:#fdf6e3;
+  --kitkat:#c8392b;--kitkatg:#d4704a;
+}
+html,body{width:100%;min-height:100vh;background:var(--warm);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 18% 14%,rgba(255,179,71,.18) 0%,transparent 52%),
+    radial-gradient(ellipse at 83% 82%,rgba(255,107,138,.13) 0%,transparent 48%),
+    radial-gradient(ellipse at 58% 6%,rgba(212,184,232,.16) 0%,transparent 44%);
+  pointer-events:none;z-index:0;
+}
+
+/* WASHI TAPE */
+.washi{position:fixed;pointer-events:none;z-index:1;height:17px;opacity:.5;}
+.washi-1{top:0;left:-6px;width:125px;background:repeating-linear-gradient(90deg,#ffb3ba,#ffb3ba 9px,#ffd6da 9px,#ffd6da 18px);transform:rotate(2deg);border-radius:2px;}
+.washi-2{top:0;right:-6px;width:105px;background:repeating-linear-gradient(90deg,#b8e8d0,#b8e8d0 9px,#d4f0e0 9px,#d4f0e0 18px);transform:rotate(-3deg);border-radius:2px;}
+.washi-3{bottom:52px;left:-3px;width:88px;background:repeating-linear-gradient(90deg,#d4b8e8,#d4b8e8 9px,#e8d4f8 9px,#e8d4f8 18px);transform:rotate(1deg);border-radius:2px;}
+
+/* BALLOONS */
+.balloons-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.balloon{
+  position:absolute;bottom:-100px;
+  animation:ballFloat linear infinite;
+  cursor:pointer;pointer-events:all;
+  font-size:clamp(26px,6.5vw,42px);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.11));
+  will-change:transform;-webkit-user-select:none;user-select:none;
+}
+.balloon:nth-child(1){left:4%;animation-duration:9s;animation-delay:0s;}
+.balloon:nth-child(2){left:15%;animation-duration:11s;animation-delay:2.3s;}
+.balloon:nth-child(3){left:29%;animation-duration:8.5s;animation-delay:4.6s;}
+.balloon:nth-child(4){left:49%;animation-duration:10s;animation-delay:1.3s;}
+.balloon:nth-child(5){left:65%;animation-duration:9.5s;animation-delay:3.3s;}
+.balloon:nth-child(6){left:79%;animation-duration:12s;animation-delay:5.6s;}
+.balloon:nth-child(7){left:91%;animation-duration:8.2s;animation-delay:1.9s;}
+@keyframes ballFloat{
+  0%{bottom:-95px;transform:translateX(0) rotate(-3deg);}
+  25%{transform:translateX(10px) rotate(3deg);}
+  50%{transform:translateX(-7px) rotate(-2deg);}
+  75%{transform:translateX(9px) rotate(2deg);}
+  100%{bottom:106vh;transform:translateX(-4px) rotate(-3deg);}
+}
+
+/* PAGE */
+.page{
+  position:relative;z-index:2;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:clamp(18px,5vw,36px) clamp(14px,4vw,28px) clamp(28px,7vw,50px);
+}
+
+/* TAG */
+.tag{
+  background:var(--rose);color:#fff;
+  font-family:'Caveat',cursive;font-size:clamp(12px,3.2vw,16px);font-weight:600;
+  letter-spacing:.8px;padding:5px 18px;border-radius:20px;
+  box-shadow:0 3px 10px rgba(255,107,138,.35);
+  margin-bottom:clamp(13px,3.3vw,22px);
+  animation:tagBounce 2s ease-in-out infinite;position:relative;
+}
+.tag::after{content:'🎀';position:absolute;right:-11px;top:-9px;font-size:17px;animation:tagBounce 1.8s .3s ease-in-out infinite;}
+@keyframes tagBounce{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-5px) rotate(1deg);}}
+
+/* TITLE */
+.title{
+  font-family:'Caveat',cursive;
+  font-size:clamp(26px,8.5vw,58px);font-weight:700;
+  color:var(--brown);text-align:center;line-height:1.1;
+  margin-bottom:3px;text-shadow:2px 3px 0 rgba(107,58,42,.1);
+}
+.title span{color:var(--orange);display:inline-block;animation:namePop 2.5s ease-in-out infinite;}
+@keyframes namePop{0%,100%{transform:scale(1) rotate(-1deg);}50%{transform:scale(1.06) rotate(1deg);}}
+.subtitle{
+  font-size:clamp(11.5px,2.8vw,14px);color:rgba(107,58,42,.6);
+  text-align:center;margin-bottom:clamp(16px,4vw,28px);letter-spacing:.4px;
+}
+
+/* ── KITKAT ── */
+.kitkat-section{display:flex;flex-direction:column;align-items:center;margin-bottom:clamp(18px,4.5vw,30px);width:100%;}
+.kitkat-label{font-family:'Caveat',cursive;font-size:clamp(13px,3.8vw,18px);color:var(--brown);margin-bottom:9px;text-align:center;}
+.kitkat-label em{color:var(--kitkat);font-style:normal;}
+.kitkat-wrap{
+  position:relative;width:clamp(170px,48vw,275px);
+  cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+}
+.kitkat-wrap:active{transform:scale(.96);}
+.kitkat-wrap svg{width:100%;height:auto;filter:drop-shadow(0 5px 12px rgba(107,58,42,.2));}
+.wrapper-paper{transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .5s;}
+.kitkat-wrap.unwrapped .wrapper-paper{transform:translateY(-36px) rotate(-8deg) scaleY(.22);opacity:0;}
+.wrapper-top{transition:transform .5s .1s,opacity .4s .1s;}
+.kitkat-wrap.unwrapped .wrapper-top{transform:translateY(-44px) rotate(-12deg);opacity:0;}
+.bar-reveal{opacity:0;transform:translateY(6px);transition:opacity .5s .26s,transform .5s .26s;}
+.kitkat-wrap.unwrapped .bar-reveal{opacity:1;transform:translateY(0);}
+.kitkat-msg{
+  margin-top:11px;font-family:'Caveat',cursive;
+  font-size:clamp(13px,3.4vw,17px);color:var(--brown);
+  text-align:center;min-height:24px;transition:opacity .4s;padding:0 6px;
+}
+.kitkat-hint{font-size:clamp(10px,2.4vw,12px);color:rgba(107,58,42,.42);text-align:center;margin-top:4px;animation:hintBlink 2s ease-in-out infinite;}
+@keyframes hintBlink{0%,100%{opacity:.42}50%{opacity:1}}
+
+/* ── STICKER ROW ── */
+.sticker-row{
+  display:flex;justify-content:center;
+  gap:clamp(7px,2.2vw,14px);flex-wrap:wrap;
+  margin-bottom:clamp(16px,4.2vw,26px);
+}
+.sticker{
+  background:#fff;border-radius:13px;
+  padding:clamp(8px,2.3vw,13px) clamp(9px,2.8vw,16px);
+  box-shadow:0 3px 9px rgba(107,58,42,.1),0 1px 3px rgba(107,58,42,.06);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;transition:transform .18s,box-shadow .18s;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;
+  position:relative;border:1.5px solid rgba(107,58,42,.05);
+  min-width:clamp(58px,15vw,84px);
+}
+.sticker:nth-child(1){transform:rotate(-3deg);}
+.sticker:nth-child(2){transform:rotate(1.5deg);}
+.sticker:nth-child(3){transform:rotate(-2deg);}
+.sticker:nth-child(4){transform:rotate(2.5deg);}
+.sticker:active{transform:rotate(0deg) scale(1.12)!important;box-shadow:0 7px 20px rgba(107,58,42,.17);}
+.sticker-emoji{font-size:clamp(20px,5.5vw,30px);}
+.sticker-label{font-family:'Caveat',cursive;font-size:clamp(10px,2.5vw,13px);color:var(--brown);font-weight:600;white-space:nowrap;}
+.sticker::before{
+  content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+  width:27px;height:12px;border-radius:2px;opacity:.7;
+}
+.sticker:nth-child(1)::before{background:repeating-linear-gradient(90deg,#ffb3ba,#ffb3ba 5px,#ffd6da 5px,#ffd6da 10px);}
+.sticker:nth-child(2)::before{background:repeating-linear-gradient(90deg,#b8e8d0,#b8e8d0 5px,#d4f0e0 5px,#d4f0e0 10px);}
+.sticker:nth-child(3)::before{background:repeating-linear-gradient(90deg,#d4b8e8,#d4b8e8 5px,#e8d4f8 5px,#e8d4f8 10px);}
+.sticker:nth-child(4)::before{background:repeating-linear-gradient(90deg,#ffd6a0,#ffd6a0 5px,#ffe8c0 5px,#ffe8c0 10px);}
+
+/* ── NOTE ── */
+.note-section{width:clamp(275px,88vw,425px);margin-bottom:clamp(16px,4.5vw,26px);}
+.note-card{
+  background:var(--paper);border-radius:4px 13px 13px 4px;
+  padding:clamp(15px,4vw,24px) clamp(15px,4vw,24px) clamp(15px,4vw,24px) clamp(24px,6vw,36px);
+  position:relative;
+  box-shadow:-4px 0 0 var(--rose),0 5px 16px rgba(107,58,42,.1),2px 2px 0 rgba(255,179,71,.22);
+  border:1px solid rgba(107,58,42,.06);
+}
+.note-card::before{
+  content:'';position:absolute;
+  left:clamp(18px,5vw,30px);right:0;top:0;bottom:0;
+  background:repeating-linear-gradient(to bottom,transparent,transparent 30px,rgba(107,58,42,.06) 30px,rgba(107,58,42,.06) 31px);
+  border-radius:0 13px 13px 0;pointer-events:none;
+}
+.note-card::after{
+  content:'';position:absolute;
+  left:clamp(18px,5vw,30px);top:0;bottom:0;width:1.5px;
+  background:rgba(255,107,138,.36);
+}
+.note-header{display:flex;align-items:center;gap:7px;margin-bottom:11px;position:relative;z-index:1;}
+.note-icon{font-size:clamp(15px,3.8vw,21px);}
+.note-title{font-family:'Caveat',cursive;font-size:clamp(14px,3.8vw,19px);font-weight:700;color:var(--brown);}
+.note-body{font-size:clamp(12px,2.9vw,14.5px);color:rgba(61,31,16,.75);line-height:2;position:relative;z-index:1;}
+.note-body em{color:var(--rose);font-style:normal;font-weight:700;}
+.note-body .food{color:var(--orange);font-weight:700;}
+.note-sign{margin-top:11px;font-family:'Caveat',cursive;font-size:clamp(14px,3.8vw,19px);color:var(--brown);text-align:right;position:relative;z-index:1;}
+
+/* BOTTOM */
+.bottom-wish{text-align:center;margin-top:clamp(3px,1.2vw,7px);}
+.wish-text{font-family:'Caveat',cursive;font-size:clamp(19px,6vw,36px);font-weight:700;color:var(--brown);line-height:1.3;}
+.wish-text span{color:var(--rose);}
+.wish-sub{font-size:clamp(10.5px,2.5vw,13px);color:rgba(107,58,42,.5);margin-top:5px;letter-spacing:.4px;}
+
+/* ── PARTICLES ── */
+.pt{position:fixed;pointer-events:none;z-index:58;border-radius:50%;animation:ptFly ease-out forwards;}
+@keyframes ptFly{0%{opacity:1;transform:translate(0,0) scale(1);}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.08);}}
+.pop-emoji{position:fixed;pointer-events:none;z-index:60;animation:emojiFly ease-out forwards;line-height:1;}
+@keyframes emojiFly{
+  0%{opacity:1;transform:translate(0,0) scale(1.1) rotate(0deg);}
+  70%{opacity:1;}
+  100%{opacity:0;transform:translate(var(--px),var(--py)) scale(.3) rotate(var(--r));}
+}
+</style>
+</head>
+<body>
+
+<div class="washi washi-1"></div>
+<div class="washi washi-2"></div>
+<div class="washi washi-3"></div>
+
+<div class="balloons-wrap">
+  <div class="balloon">🎈</div>
+  <div class="balloon">🩷</div>
+  <div class="balloon">🎀</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">💛</div>
+  <div class="balloon">🎈</div>
+  <div class="balloon">🩷</div>
+</div>
+
+<div class="page">
+
+  <div class="tag">a little something for you ✨</div>
+
+  <div class="title">Happy Birthday,<br><span>Yashika!</span> 🎂</div>
+  <div class="subtitle">because you deserve all the cute things in the world 🌸</div>
+
+  <!-- KITKAT -->
+  <div class="kitkat-section">
+    <div class="kitkat-label">your fav 🍫 — <em>tap to unwrap!</em></div>
+    <div class="kitkat-wrap" id="kitkatWrap">
+      <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wrapG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c8392b"/><stop offset="45%" stop-color="#e74c3c"/><stop offset="100%" stop-color="#8b1a1a"/>
+          </linearGradient>
+          <linearGradient id="barG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d4704a"/><stop offset="30%" stop-color="#a0522d"/><stop offset="100%" stop-color="#6b3010"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,.23)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </linearGradient>
+          <linearGradient id="segG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c0622a"/><stop offset="100%" stop-color="#8b3a10"/>
+          </linearGradient>
+          <filter id="ds"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="rgba(107,58,42,.22)"/></filter>
+        </defs>
+        <!-- WRAPPER -->
+        <g class="wrapper-paper" transform-origin="140 75">
+          <rect x="10" y="16" width="260" height="118" rx="8" fill="url(#wrapG)" filter="url(#ds)"/>
+          <rect x="10" y="16" width="260" height="36" rx="8" fill="rgba(255,255,255,.1)"/>
+          <rect x="10" y="16" width="16" height="118" rx="8" fill="rgba(0,0,0,.13)"/>
+          <rect x="254" y="16" width="16" height="118" rx="8" fill="rgba(255,255,255,.06)"/>
+          <rect x="72" y="46" width="136" height="50" rx="6" fill="rgba(255,255,255,.13)"/>
+          <text x="86" y="83" font-family="Arial Black,sans-serif" font-size="33" font-weight="900" fill="white" opacity=".92" letter-spacing="2">KitKat</text>
+          <text x="200" y="55" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,.6)">®</text>
+        </g>
+        <g class="wrapper-top" transform-origin="140 16">
+          <path d="M10 24 Q140 5 270 24 L270 16 Q140 0 10 16 Z" fill="#a02020" opacity=".78"/>
+        </g>
+        <!-- CHOCOLATE BAR -->
+        <g class="bar-reveal">
+          <!-- base bar -->
+          <rect x="20" y="24" width="240" height="100" rx="6" fill="url(#barG)" filter="url(#ds)"/>
+          <!-- top shine -->
+          <rect x="20" y="24" width="240" height="40" rx="6" fill="url(#shine)"/>
+          <!-- 4 finger segments -->
+          <rect x="26" y="30" width="52" height="88" rx="4" fill="url(#segG)"/>
+          <rect x="84" y="30" width="52" height="88" rx="4" fill="url(#segG)"/>
+          <rect x="142" y="30" width="52" height="88" rx="4" fill="url(#segG)"/>
+          <rect x="200" y="30" width="54" height="88" rx="4" fill="url(#segG)"/>
+          <!-- divider grooves -->
+          <line x1="80" y1="30" x2="80" y2="118" stroke="rgba(0,0,0,.3)" stroke-width="3"/>
+          <line x1="138" y1="30" x2="138" y2="118" stroke="rgba(0,0,0,.3)" stroke-width="3"/>
+          <line x1="196" y1="30" x2="196" y2="118" stroke="rgba(0,0,0,.3)" stroke-width="3"/>
+          <!-- groove highlights -->
+          <line x1="81" y1="30" x2="81" y2="118" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <line x1="139" y1="30" x2="139" y2="118" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <line x1="197" y1="30" x2="197" y2="118" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <!-- segment top shine -->
+          <rect x="30" y="34" width="44" height="16" rx="3" fill="rgba(255,255,255,.13)"/>
+          <rect x="88" y="34" width="44" height="16" rx="3" fill="rgba(255,255,255,.13)"/>
+          <rect x="146" y="34" width="44" height="16" rx="3" fill="rgba(255,255,255,.13)"/>
+          <rect x="204" y="34" width="46" height="16" rx="3" fill="rgba(255,255,255,.13)"/>
+          <!-- KitKat embossed text on each finger (rotated) -->
+          <text x="52" y="85" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="rgba(255,255,255,.38)" transform="rotate(-90 52 85)" letter-spacing="1">KitKat</text>
+          <text x="110" y="85" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="rgba(255,255,255,.38)" transform="rotate(-90 110 85)" letter-spacing="1">KitKat</text>
+          <text x="168" y="85" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="rgba(255,255,255,.38)" transform="rotate(-90 168 85)" letter-spacing="1">KitKat</text>
+          <text x="227" y="85" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="rgba(255,255,255,.38)" transform="rotate(-90 227 85)" letter-spacing="1">KitKat</text>
+          <!-- bottom edge shadow -->
+          <rect x="20" y="108" width="240" height="16" rx="6" fill="rgba(0,0,0,.12)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="kitkat-msg" id="kitkatMsg">🍫 tap to unwrap your treat!</div>
+    <div class="kitkat-hint" id="kitkatHint">tap the kitkat ↑</div>
+  </div>
+
+  <!-- STICKER ROW -->
+  <div class="sticker-row">
+    <!-- 💐 bouquet → flowers fly out -->
+    <div class="sticker" id="sFlower">
+      <span class="sticker-emoji">💐</span>
+      <span class="sticker-label">bouquet</span>
+    </div>
+    <!-- 🖊️ stationery → pens, pencils etc -->
+    <div class="sticker" id="sStat">
+      <span class="sticker-emoji">🖊️</span>
+      <span class="sticker-label">stationery</span>
+    </div>
+    <!-- 🎁 gifts → gift boxes + bows -->
+    <div class="sticker" id="sGift">
+      <span class="sticker-emoji">🎁</span>
+      <span class="sticker-label">gifts</span>
+    </div>
+    <!-- 🍕 foodie → food + juice -->
+    <div class="sticker" id="sFood">
+      <span class="sticker-emoji">🍕</span>
+      <span class="sticker-label">foodie</span>
+    </div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-section">
+    <div class="note-card">
+      <div class="note-header">
+        <span class="note-icon">📝</span>
+        <span class="note-title">a little note for you —</span>
+      </div>
+      <div class="note-body">
+        Dear <em>Yashika</em>,<br><br>
+        You're the kind of person who makes everything
+        feel a little warmer and a little more fun. 🌸<br><br>
+        I hope today is filled with pretty
+        <em>stationery</em> that's way too cute to actually use,
+        the yummiest <span class="food">food & juice</span> combos,
+        and balloons that never stop floating. 🎈<br><br>
+        Oh — and obviously, lots of <em>KitKat</em>. 🍫<br><br>
+        Wishing you the most beautiful year —
+        full of all the cute things you love. 💛
+      </div>
+      <div class="note-sign">— with warm wishes 🌷</div>
+    </div>
+  </div>
+
+  <div class="bottom-wish">
+    <div class="wish-text">Have the best day,<br><span>always 🌸</span></div>
+    <div class="wish-sub">tap everything for little surprises ✨</div>
+  </div>
+
+</div>
+
+<script>
+/* ── KITKAT ── */
+const kitkatMsgs=[
+  '🍫 have a break, have a KitKat! 😄',
+  '✨ this one is just for you, Yashika!',
+  '🍫 best things come wrapped in red 💛',
+  '😋 enjoy every bite! happy birthday!',
+  '🎀 unwrapped with love 💕',
+];
+let kIdx=0,unwrapped=false;
+const wrap=document.getElementById('kitkatWrap');
+const msgEl=document.getElementById('kitkatMsg');
+const hintEl=document.getElementById('kitkatHint');
+
+function onKitkat(x,y){
+  if(!unwrapped){wrap.classList.add('unwrapped');unwrapped=true;hintEl.style.opacity='0';}
+  else{wrap.classList.remove('unwrapped');unwrapped=false;setTimeout(()=>{wrap.classList.add('unwrapped');unwrapped=true;},80);}
+  burst(x,y,['#c8392b','#e74c3c','#ffb347','#fff','#d4704a']);
+  kIdx=(kIdx+1)%kitkatMsgs.length;
+  msgEl.style.opacity='0';
+  setTimeout(()=>{msgEl.textContent=kitkatMsgs[kIdx];msgEl.style.transition='opacity .38s';msgEl.style.opacity='1';},190);
+}
+bind(wrap,onKitkat);
+
+/* ── BALLOONS POP ── */
+document.querySelectorAll('.balloon').forEach(b=>{
+  function popBalloon(x,y){
+    shower(x,y,['💥','✨','🌸','💛','🎊','⭐','🩷'],7);
+    b.style.transition='transform .12s,opacity .26s';
+    b.style.transform='scale(1.5)';b.style.opacity='0';
+    setTimeout(()=>{b.style.transform='';b.style.opacity='1';b.style.transition='';},1100);
+  }
+  b.addEventListener('click',e=>{e.stopPropagation();popBalloon(e.clientX,e.clientY);});
+  b.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();const t=e.changedTouches[0];popBalloon(t.clientX,t.clientY);},{passive:false});
+});
+
+/* ── STICKERS ── */
+// 💐 bouquet → flower varieties
+bind(document.getElementById('sFlower'),(x,y)=>{
+  shower(x,y,['🌸','🌺','🌼','🌷','🌻','🌹','🪷','🌸','🌺','🌼'],14);
+  burst(x,y,['#ffb3ba','#ff6b8a','#ffd6da','#ffb347']);
+  wiggle(document.getElementById('sFlower'));
+});
+
+// 🖊️ stationery → pens, pencils, notebooks
+bind(document.getElementById('sStat'),(x,y)=>{
+  shower(x,y,['🖊️','✏️','📒','📌','📎','🖍️','📏','🗒️','✒️','🖋️'],12);
+  burst(x,y,['#b8e8d0','#d4b8e8','#ffb347','#6b3a2a']);
+  wiggle(document.getElementById('sStat'));
+});
+
+// 🎁 gifts → gift boxes & bows
+bind(document.getElementById('sGift'),(x,y)=>{
+  shower(x,y,['🎁','🎀','🎊','🎉','💝','🎈','✨','💌','🎁','🎀'],13);
+  burst(x,y,['#d4b8e8','#ff6b8a','#ffb347','#fff','#ff8c42']);
+  wiggle(document.getElementById('sGift'));
+});
+
+// 🍕 foodie → food & juice
+bind(document.getElementById('sFood'),(x,y)=>{
+  shower(x,y,['🍕','🍜','🧁','🍰','🥞','🍩','🧃','🥤','🍹','🥗','🍔','🍣'],13);
+  burst(x,y,['#ff8c42','#ffb347','#ff6b8a','#ffd700','#a0c44a']);
+  wiggle(document.getElementById('sFood'));
+});
+
+/* ── HELPERS ── */
+function bind(el,fn){
+  el.addEventListener('click',e=>fn(e.clientX,e.clientY));
+  el.addEventListener('touchend',e=>{e.preventDefault();const t=e.changedTouches[0];fn(t.clientX,t.clientY);},{passive:false});
+}
+function wiggle(el){
+  el.style.transition='transform .15s';
+  el.style.transform='scale(1.14) rotate(0deg)';
+  setTimeout(()=>{el.style.transform='';el.style.transition='';},270);
+}
+function burst(x,y,cols){
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');p.className='pt';
+    const col=cols[~~(Math.random()*cols.length)],sz=3+Math.random()*5;
+    p.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${col};box-shadow:0 0 5px ${col};`;
+    const ang=(i/12)*Math.PI*2,d=35+Math.random()*70;
+    p.style.setProperty('--px',Math.cos(ang)*d+'px');
+    p.style.setProperty('--py',Math.sin(ang)*d+'px');
+    p.style.animationDuration=(.35+Math.random()*.45)+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),900);
+  }
+}
+function shower(x,y,emojis,count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');e.className='pop-emoji';
+      e.textContent=emojis[~~(Math.random()*emojis.length)];
+      e.style.cssText=`left:${x}px;top:${y}px;font-size:${16+Math.random()*16}px;`;
+      const ang=Math.random()*Math.PI*2,d=52+Math.random()*110;
+      e.style.setProperty('--px',Math.cos(ang)*d+'px');
+      e.style.setProperty('--py',(Math.sin(ang)*d-42-Math.random()*62)+'px');
+      e.style.setProperty('--r',(Math.random()*360-180)+'deg');
+      const dur=.7+Math.random()*.72;
+      e.style.animationDuration=dur+'s';
+      document.body.appendChild(e);setTimeout(()=>e.remove(),(dur*1000)+80);
+    },i*36);
+  }
+}
+</script>
+</body>
+</html>
